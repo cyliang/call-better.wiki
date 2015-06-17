@@ -2,11 +2,12 @@
 ## Features
 ## Usage and APIs
 ## Implementation
-Server
-- RESTful server
-    - [Database](database-model)
-    - Model
-    - Controller
-- Socket and WebSocket server
+[Database design](database-model)
 
-Client
+Model
+
+Controller
+
+Socket and WebSocket server
+
+Android application
