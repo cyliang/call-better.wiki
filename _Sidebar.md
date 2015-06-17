@@ -1,6 +1,6 @@
 # [Call Better](home)
 ## Features
-## Usage and APIs
+## [Usage and APIs](API)
 ## Implementation
 [Database design](database-model)
 
