@@ -1,3 +1,3 @@
-[Call Better](home)
+# [Call Better](home)
 
-[Implementation](database-model)
+## [Implementation](database-model)
