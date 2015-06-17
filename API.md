@@ -8,6 +8,42 @@ Each client application running on each device is recognized as a **session**. T
 - **Description**: Every client application has to use this API call to get a session key in order to make other API calls.
 - **Method**: *GET*
 - **Arguments**:
-    - `device_info`: *[Required]* The device info that make user recognize where the session belongs.
+    - `device_info`: *[Required]* (string) The device info that make user recognize where the session belongs.
 - **Return**:
-    - `session_key`: A fresh session key never used by other.
+    - **200 OK**, when success:
+        - `session_key`: (string) A fresh session key never used by other.
+
+## Login
+Login section provides 2 sub-sections, **login** and **register**. After a success API call to either login or register, the session is recognized as already login.
+
+### login/login
+#### [POST] `/login/login`
+- **Description**: Login an existing user by its email and password.
+- **Method**: *POST*
+- **Arguments**:
+    - `session`: *[Required]* (string) The session key get from [session](#Session).
+    - `email`: *[Required]* (string) The user's email.
+    - `password`: *[Required]* (string) The user's password.
+- **Return**:
+    - **200 OK**, when login successfully.
+    - **404 Not Found**, when login failed.
+
+### login/register
+#### [POST] `/login/register`
+- **Description**: Register a new user.
+- **Method**: *POST*
+- **Arguments**:
+    - `session`: *[Required]* (string) The session key get from [session](#Session).
+    - `name`: *[Required]* (string) The name of the new user.
+    - `sex`: *[Required]* (integer) The sex of the new user. `0` for male and `1` for female.
+    - `birthday`: *[Required]* (string) The birthday of the new user.
+    - `email`: *[Required]* (string) The email of the new user, used for login.
+    - `password`: *[Required]* (string) The password of the new user.
+- **Return**:
+    - **201 Created**, when register successfully.
+    - **400 Bad Request**, when arguments are missing or in bad format.
+        - `missing`: (array of string) Missing arguments.
+        - `bad`: (array of string) Arguments in bad format.
+        - `reason`: (string) Reason.
+    - **409 Conflict**, when the user cannot be registered because some argument is already used by others.
+        - `reason`: (string) Reason.
