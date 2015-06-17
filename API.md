@@ -47,3 +47,50 @@ Login section provides 2 sub-sections, **login** and **register**. After a succe
         - `reason`: (string) Reason.
     - **409 Conflict**, when the user cannot be registered because some argument is already used by others.
         - `reason`: (string) Reason.
+
+## Account
+Fetch or update user account information in this section.
+
+#### [GET] `/account`
+- **Description**: Fetch all the user information.
+- **Method**: *GET*
+- **Arguments**:
+    - `session`: *[Required]* (string) The session key get from [session](#session).
+- **Return**:
+    - **200 OK**, when success:
+        - `name`: *[Required]* (string).
+        - `sex`: *[Required]* (integer).
+        - `birthday`: *[Required]* (string).
+        - `email`: *[Required]* (string).
+
+### account/name
+#### [PUT] `/account/name`
+- **Description**: Change name of the user.
+- **Method**: *PUT*
+- **Arguments**:
+    - `session`: *[Required]* (string) The session key get from [session](#session).
+    - `name`: *[Required]* (string) The new name to change for some users.
+- **Return**:
+    - **200 OK**, when success:
+        - `name`: *[Required]* (string).
+        - `sex`: *[Required]* (integer).
+        - `birthday`: *[Required]* (string).
+        - `email`: *[Required]* (string).
+
+
+### account/password:
+#### [PUT] `/account/password`
+- **Description**: Change password of the user.
+- **Method**: *PUT*
+- **Arguments**:
+    - `session`: *[Required]* (string) The session key get from [session](#session).
+    - `old_password`: *[Required]* (string) The original password of the user.
+    - `new_password`: *[Required]* (string) The new password to change for the user.
+- **Return**:
+    - **200 OK**, when success:
+        - `name`: *[Required]* (string).
+        - `sex`: *[Required]* (integer).
+        - `birthday`: *[Required]* (string).
+        - `email`: *[Required]* (string).
+    - **403 Forbidden**, when original password is not correct.
+        - `reason`: (string) The reason why forbidden.
