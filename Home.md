@@ -23,7 +23,7 @@ The above let users ensure that those they speak ill of will see what they compl
 
 ## Usage and API
 
-Call-better server communicates clients by **RESTful API**, **socket**, and **Websocket**. Please refer the usage here.
+Call-better server communicates clients by **RESTful API**, **socket**, and **Websocket**. Please refer the usage [here](API).
 
 ## Implementation
 
