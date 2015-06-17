@@ -9,6 +9,7 @@ Call-better is inspired by many social applications such as *Facebook*, and is c
 1. Users can make posts along with two friend lists, a visible list and a must-see list.
 2. Friends in the visible list can see the post on their own wall.
 3. Friends in the must-see list are guaranteed to see the post.
+
 The above let users ensure that those they speak ill of will see what they complain about.
 
 ## Features
@@ -18,7 +19,6 @@ The above let users ensure that those they speak ill of will see what they compl
 - Friendship: User can make friends with other users.
 - Chat: User can chat with its friends.
 - Post: User can make posts.
-- Hating posts: User can make hating posts.
 - Wall: A place for each user to view posts that are allowed or intent by other users to see.
 
 ## Usage and API
