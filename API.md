@@ -21,7 +21,7 @@ Login section provides 2 sub-sections, **login** and **register**. After a succe
 - **Description**: Login an existing user by its email and password.
 - **Method**: *POST*
 - **Arguments**:
-    - `session`: *[Required]* (string) The session key get from [session](#Session).
+    - `session`: *[Required]* (string) The session key get from [session](#session).
     - `email`: *[Required]* (string) The user's email.
     - `password`: *[Required]* (string) The user's password.
 - **Return**:
@@ -33,7 +33,7 @@ Login section provides 2 sub-sections, **login** and **register**. After a succe
 - **Description**: Register a new user.
 - **Method**: *POST*
 - **Arguments**:
-    - `session`: *[Required]* (string) The session key get from [session](#Session).
+    - `session`: *[Required]* (string) The session key get from [session](#session).
     - `name`: *[Required]* (string) The name of the new user.
     - `sex`: *[Required]* (integer) The sex of the new user. `0` for male and `1` for female.
     - `birthday`: *[Required]* (string) The birthday of the new user.
