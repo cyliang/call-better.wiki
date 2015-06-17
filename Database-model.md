@@ -8,118 +8,139 @@ The project can be found <https://editor.ponyorm.com/user/cyliang/CallBetter>.
 
 ## The ER-Model
 
-![](http://i.imgur.com/VAXVESe.png)
+![](http://i.imgur.com/M0uPDMF.png?1)
 
 ## The SQL (MySQL)
 
 ``` SQL
-CREATE TABLE "User" (
-  "id" INTEGER PRIMARY KEY AUTOINCREMENT,
-  "name" TEXT NOT NULL,
-  "birthday" DATE,
-  "sex" BOOLEAN NOT NULL,
-  "register_time" DATETIME NOT NULL,
-  "email" TEXT UNIQUE NOT NULL,
-  "password" TEXT NOT NULL
+CREATE TABLE `user` (
+  `id` INTEGER PRIMARY KEY AUTO_INCREMENT,
+  `name` VARCHAR(255) NOT NULL,
+  `birthday` DATE,
+  `sex` BOOLEAN NOT NULL,
+  `register_time` DATETIME NOT NULL,
+  `email` VARCHAR(255) UNIQUE NOT NULL,
+  `password` VARCHAR(255) NOT NULL
 );
 
-CREATE TABLE "FriendList" (
-  "id" INTEGER PRIMARY KEY AUTOINCREMENT,
-  "creater" INTEGER NOT NULL REFERENCES "User" ("id")
+CREATE TABLE `friendlist` (
+  `id` INTEGER PRIMARY KEY AUTO_INCREMENT,
+  `creater` INTEGER NOT NULL
 );
 
-CREATE INDEX "idx_friendlist__creater" ON "FriendList" ("creater");
+CREATE INDEX `idx_friendlist__creater` ON `friendlist` (`creater`);
 
-CREATE TABLE "Friendship" (
-  "id" INTEGER PRIMARY KEY AUTOINCREMENT,
-  "create_time" DATETIME NOT NULL,
-  "user1" INTEGER NOT NULL REFERENCES "User" ("id"),
-  "user2" INTEGER NOT NULL REFERENCES "User" ("id"),
-  "accepted" BOOLEAN NOT NULL
+ALTER TABLE `friendlist` ADD CONSTRAINT `fk_friendlist__creater` FOREIGN KEY (`creater`) REFERENCES `user` (`id`);
+
+CREATE TABLE `friendship` (
+  `id` INTEGER PRIMARY KEY AUTO_INCREMENT,
+  `create_time` DATETIME NOT NULL,
+  `user1` INTEGER NOT NULL,
+  `user2` INTEGER NOT NULL,
+  `accepted` BOOLEAN NOT NULL
 );
 
-CREATE INDEX "idx_friendship__user1" ON "Friendship" ("user1");
+CREATE INDEX `idx_friendship__user1` ON `friendship` (`user1`);
 
-CREATE INDEX "idx_friendship__user2" ON "Friendship" ("user2");
+CREATE INDEX `idx_friendship__user2` ON `friendship` (`user2`);
 
-CREATE TABLE "ChatMessage" (
-  "id" INTEGER PRIMARY KEY AUTOINCREMENT,
-  "time" DATETIME NOT NULL,
-  "content" TEXT NOT NULL,
-  "speaker" INTEGER NOT NULL REFERENCES "User" ("id"),
-  "involver" INTEGER NOT NULL REFERENCES "Friendship" ("id")
+ALTER TABLE `friendship` ADD CONSTRAINT `fk_friendship__user1` FOREIGN KEY (`user1`) REFERENCES `user` (`id`);
+
+ALTER TABLE `friendship` ADD CONSTRAINT `fk_friendship__user2` FOREIGN KEY (`user2`) REFERENCES `user` (`id`);
+
+CREATE TABLE `chatmessage` (
+  `id` INTEGER PRIMARY KEY AUTO_INCREMENT,
+  `time` DATETIME NOT NULL,
+  `content` LONGTEXT NOT NULL,
+  `speaker` INTEGER NOT NULL,
+  `involver` INTEGER NOT NULL
 );
 
-CREATE INDEX "idx_chatmessage__involver" ON "ChatMessage" ("involver");
+CREATE INDEX `idx_chatmessage__involver` ON `chatmessage` (`involver`);
 
-CREATE INDEX "idx_chatmessage__speaker" ON "ChatMessage" ("speaker");
+CREATE INDEX `idx_chatmessage__speaker` ON `chatmessage` (`speaker`);
 
-CREATE TABLE "FriendListContent" (
-  "id" INTEGER PRIMARY KEY AUTOINCREMENT,
-  "list_id" INTEGER NOT NULL REFERENCES "FriendList" ("id"),
-  "friendship" INTEGER NOT NULL REFERENCES "Friendship" ("id")
+ALTER TABLE `chatmessage` ADD CONSTRAINT `fk_chatmessage__involver` FOREIGN KEY (`involver`) REFERENCES `friendship` (`id`);
+
+ALTER TABLE `chatmessage` ADD CONSTRAINT `fk_chatmessage__speaker` FOREIGN KEY (`speaker`) REFERENCES `user` (`id`);
+
+CREATE TABLE `friendlistcontent` (
+  `id` INTEGER PRIMARY KEY AUTO_INCREMENT,
+  `list_id` INTEGER NOT NULL,
+  `friendship` INTEGER NOT NULL
 );
 
-CREATE INDEX "idx_friendlistcontent__friendship" ON "FriendListContent" ("friendship");
+CREATE INDEX `idx_friendlistcontent__friendship` ON `friendlistcontent` (`friendship`);
 
-CREATE INDEX "idx_friendlistcontent__list_id" ON "FriendListContent" ("list_id");
+CREATE INDEX `idx_friendlistcontent__list_id` ON `friendlistcontent` (`list_id`);
 
-CREATE TABLE "HatePost" (
-  "id" INTEGER PRIMARY KEY AUTOINCREMENT,
-  "creater" INTEGER NOT NULL REFERENCES "User" ("id"),
-  "visibility" INTEGER NOT NULL REFERENCES "FriendList" ("id"),
-  "content" TEXT NOT NULL,
-  "time" DATETIME NOT NULL
+ALTER TABLE `friendlistcontent` ADD CONSTRAINT `fk_friendlistcontent__friendship` FOREIGN KEY (`friendship`) REFERENCES `friendship` (`id`);
+
+ALTER TABLE `friendlistcontent` ADD CONSTRAINT `fk_friendlistcontent__list_id` FOREIGN KEY (`list_id`) REFERENCES `friendlist` (`id`);
+
+CREATE TABLE `post` (
+  `id` INTEGER PRIMARY KEY AUTO_INCREMENT,
+  `creater` INTEGER NOT NULL,
+  `visibility` INTEGER NOT NULL,
+  `must_see` INTEGER NOT NULL,
+  `content` LONGTEXT NOT NULL,
+  `time` DATETIME NOT NULL
 );
 
-CREATE INDEX "idx_hatepost__creater" ON "HatePost" ("creater");
+CREATE INDEX `idx_post__creater` ON `post` (`creater`);
 
-CREATE INDEX "idx_hatepost__visibility" ON "HatePost" ("visibility");
+CREATE INDEX `idx_post__must_see` ON `post` (`must_see`);
 
-CREATE TABLE "Post" (
-  "id" INTEGER PRIMARY KEY AUTOINCREMENT,
-  "creater" INTEGER NOT NULL REFERENCES "User" ("id"),
-  "visibility" INTEGER NOT NULL REFERENCES "FriendList" ("id"),
-  "content" TEXT NOT NULL,
-  "time" DATETIME NOT NULL
+CREATE INDEX `idx_post__visibility` ON `post` (`visibility`);
+
+ALTER TABLE `post` ADD CONSTRAINT `fk_post__creater` FOREIGN KEY (`creater`) REFERENCES `user` (`id`);
+
+ALTER TABLE `post` ADD CONSTRAINT `fk_post__must_see` FOREIGN KEY (`must_see`) REFERENCES `friendship` (`id`);
+
+ALTER TABLE `post` ADD CONSTRAINT `fk_post__visibility` FOREIGN KEY (`visibility`) REFERENCES `friendlist` (`id`);
+
+CREATE TABLE `like` (
+  `id` INTEGER PRIMARY KEY AUTO_INCREMENT,
+  `user` INTEGER NOT NULL,
+  `post` INTEGER NOT NULL,
+  `time` DATETIME NOT NULL
 );
 
-CREATE INDEX "idx_post__creater" ON "Post" ("creater");
+CREATE INDEX `idx_like__post` ON `like` (`post`);
 
-CREATE INDEX "idx_post__visibility" ON "Post" ("visibility");
+CREATE INDEX `idx_like__user` ON `like` (`user`);
 
-CREATE TABLE "Like" (
-  "id" INTEGER PRIMARY KEY AUTOINCREMENT,
-  "user" INTEGER NOT NULL REFERENCES "User" ("id"),
-  "post" INTEGER NOT NULL REFERENCES "Post" ("id"),
-  "time" DATETIME NOT NULL
+ALTER TABLE `like` ADD CONSTRAINT `fk_like__post` FOREIGN KEY (`post`) REFERENCES `post` (`id`);
+
+ALTER TABLE `like` ADD CONSTRAINT `fk_like__user` FOREIGN KEY (`user`) REFERENCES `user` (`id`);
+
+CREATE TABLE `response` (
+  `id` INTEGER PRIMARY KEY AUTO_INCREMENT,
+  `user` INTEGER NOT NULL,
+  `post` INTEGER NOT NULL,
+  `time` DATETIME NOT NULL,
+  `content` LONGTEXT NOT NULL
 );
 
-CREATE INDEX "idx_like__post" ON "Like" ("post");
+CREATE INDEX `idx_response__post` ON `response` (`post`);
 
-CREATE INDEX "idx_like__user" ON "Like" ("user");
+CREATE INDEX `idx_response__user` ON `response` (`user`);
 
-CREATE TABLE "Response" (
-  "id" INTEGER PRIMARY KEY AUTOINCREMENT,
-  "user" INTEGER NOT NULL REFERENCES "User" ("id"),
-  "post" INTEGER NOT NULL REFERENCES "Post" ("id"),
-  "time" DATETIME NOT NULL,
-  "content" TEXT NOT NULL
+ALTER TABLE `response` ADD CONSTRAINT `fk_response__post` FOREIGN KEY (`post`) REFERENCES `post` (`id`);
+
+ALTER TABLE `response` ADD CONSTRAINT `fk_response__user` FOREIGN KEY (`user`) REFERENCES `user` (`id`);
+
+CREATE TABLE `session` (
+  `id` INTEGER PRIMARY KEY AUTO_INCREMENT,
+  `key` VARCHAR(255) UNIQUE NOT NULL,
+  `create_time` DATETIME NOT NULL,
+  `expire_time` DATETIME,
+  `device_info` VARCHAR(255) NOT NULL,
+  `data` LONGTEXT NOT NULL,
+  `login_as` INTEGER
 );
 
-CREATE INDEX "idx_response__post" ON "Response" ("post");
+CREATE INDEX `idx_session__login_as` ON `session` (`login_as`);
 
-CREATE INDEX "idx_response__user" ON "Response" ("user");
-
-CREATE TABLE "Session" (
-  "id" INTEGER PRIMARY KEY AUTOINCREMENT,
-  "key" TEXT UNIQUE NOT NULL,
-  "create_time" DATETIME NOT NULL,
-  "expire_time" DATETIME,
-  "device_info" TEXT NOT NULL,
-  "data" TEXT NOT NULL,
-  "login_as" INTEGER REFERENCES "User" ("id")
-);
-
-CREATE INDEX "idx_session__login_as" ON "Session" ("login_as")
+ALTER TABLE `session` ADD CONSTRAINT `fk_session__login_as` FOREIGN KEY (`login_as`) REFERENCES `user` (`id`)
 ```
