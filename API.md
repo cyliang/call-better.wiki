@@ -94,3 +94,78 @@ Fetch or update user account information in this section.
         - `email`: *[Required]* (string).
     - **403 Forbidden**, when original password is not correct.
         - `reason`: (string) The reason why forbidden.
+
+## Friend
+Manage the friendship between the login user and other users.
+
+#### [GET] `/friend`
+- **Description**: Get a complete friend list of the login user, including those waiting for acceptation.
+- **Method**: *GET*
+- **Arguments**:
+    - `session`: *[Required]* (string) The session key get from [session](#session).
+- **Return**:
+    - **200 OK**, when success:
+        - `friends`: an array of current friends (`id`, `name`, `sex`, `email`).
+        - `inviting`: an array of emails of users being invited by the login user.
+        - `invited`: an array of the users who are requesting a friendship with the login user (`friendship_id`, `name`, `sex`, `email`).
+
+#### [POST] `/friend`
+- **Description**: Make a friendship invitation to an user by its email.
+- **Method**: *POST*
+- **Arguments**:
+    - `session`: *[Required]* (string) The session key get from [session](#session).
+    - `email`: *[Required]* (string) The email of the user to invite.
+- **Return**:
+    - **200 OK**, when success.
+    - **404 Not Found**, when the email is not registered by any user.
+
+#### [PUT] `/friend`
+- **Description**: Accept or refuse a friendship invitation.
+- **Method**: *PUT*
+- **Arguments**:
+    - `session`: *[Required]* (string) The session key get from [session](#session).
+    - `friendship_id`: *[Required]* (integer) The id of the friendship to accept or refuse.
+    - `answer`: *[Required]* (string) `accept` or `refuse`.
+- **Return**:
+    - **200 OK**, when success.
+    - **404 Not Found**, when the friendship id does not correspond to any invitation to the login user.
+
+#### [DELETE] `/friend`
+- **Description**: Remove a friendship between another user.
+- **Method**: *DELETE*
+- **Arguments**:
+    - `session`: *[Required]* (string) The session key get from [session](#session).
+    - `user_id`: *[Required]* (integer) The id of the user to break up.
+- **Return**:
+    - **204 No Content**, when success.
+    - **404 Not Found**, when the user id does not correspond to any friend of the login user.
+
+### /friend/current
+#### [GET] `/friend/current`
+- **Description**: Get a list of current friends of the login user.
+- **Method**: *GET*
+- **Arguments**:
+    - `session`: *[Required]* (string) The session key get from [session](#session).
+- **Return**:
+    - **200 OK**, when success:
+        - an array of current friends (`id`, `name`, `sex`, `email`).
+
+### /friend/inviting
+#### [GET] `/friend/inviting`
+- **Description**: Get a list of users being invited by the login user.
+- **Method**: *GET*
+- **Arguments**:
+    - `session`: *[Required]* (string) The session key get from [session](#session).
+- **Return**:
+    - **200 OK**, when success:
+        - an array of emails of users being invited by the login user.
+
+### /friend/invited
+#### [GET] `/friend/invited`
+- **Description**: Get a list of friendship invitation to the login user.
+- **Method**: *GET*
+- **Arguments**:
+    - `session`: *[Required]* (string) The session key get from [session](#session).
+- **Return**:
+    - **200 OK**, when success:
+        - an array of the users who are requesting a friendship with the login user (`friendship_id`, `name`, `sex`, `email`).
