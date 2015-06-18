@@ -1,9 +1,12 @@
 # [Call Better](home)
 ## Features
 ## [Usage and APIs](API)
-[Session](API#session) <br>
-[Login](API#login) <br>
-[Account](API#account) <br>
+[Session](API#session)
+
+[Login](API#login)
+
+[Account](API#account)
+
 [Friend](API#friend)
 ## Implementation
 [Database design](database-model)
