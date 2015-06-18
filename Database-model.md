@@ -4,7 +4,7 @@ For the database design, we use [Ponyorm (Entity Relationship Diagram Creator)](
 
 ## The Ponyorm Project
 
-The project can be found <https://editor.ponyorm.com/user/cyliang/CallBetter>.
+The project can be found at <https://editor.ponyorm.com/user/cyliang/CallBetter>.
 
 ## The ER-Model
 
