@@ -12,6 +12,8 @@
 [Friend List](API#friend-list)
 
 [Post](API#post)
+
+[Wall](API#wall)
 ## Implementation
 [Database design](database-model)
 
