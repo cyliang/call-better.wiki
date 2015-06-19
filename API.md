@@ -25,7 +25,12 @@ Login section provides 2 sub-sections, **login** and **register**. After a succe
     - `email`: *[Required]* (string) The user's email.
     - `password`: *[Required]* (string) The user's password.
 - **Return**:
-    - **200 OK**, when login successfully.
+    - **200 OK**, when login successfully:
+        - `id`: (integer)
+        - `name`: (string).
+        - `sex`: (integer).
+        - `birthday`: (string).
+        - `email`: (string).
     - **404 Not Found**, when login failed.
 
 ### login/register
@@ -40,12 +45,17 @@ Login section provides 2 sub-sections, **login** and **register**. After a succe
     - `email`: *[Required]* (string) The email of the new user, used for login.
     - `password`: *[Required]* (string) The password of the new user.
 - **Return**:
-    - **201 Created**, when register successfully.
-    - **400 Bad Request**, when arguments are missing or in bad format.
+    - **201 Created**, when register successfully:
+        - `id`: (integer)
+        - `name`: (string).
+        - `sex`: (integer).
+        - `birthday`: (string).
+        - `email`: (string).
+    - **400 Bad Request**, when arguments are missing or in bad format:
         - `missing`: (array of string) Missing arguments.
         - `bad`: (array of string) Arguments in bad format.
         - `reason`: (string) Reason.
-    - **409 Conflict**, when the user cannot be registered because some argument is already used by others.
+    - **409 Conflict**, when the user cannot be registered because some argument is already used by others:
         - `reason`: (string) Reason.
 
 ## Account
@@ -58,10 +68,11 @@ Fetch or update user account information in this section.
     - `session`: *[Required]* (string) The session key get from [session](#session).
 - **Return**:
     - **200 OK**, when success:
-        - `name`: *[Required]* (string).
-        - `sex`: *[Required]* (integer).
-        - `birthday`: *[Required]* (string).
-        - `email`: *[Required]* (string).
+        - `id`: (integer).
+        - `name`: (string).
+        - `sex`: (integer).
+        - `birthday`: (string).
+        - `email`: (string).
 
 #### [PUT] `/account`
 - **Description**: Change the profile of the user.
@@ -73,11 +84,12 @@ Fetch or update user account information in this section.
     - `new_password`: *[Optional]* (string) The new password to change for the user.
 - **Return**:
     - **200 OK**, when success:
-        - `name`: *[Required]* (string).
-        - `sex`: *[Required]* (integer).
-        - `birthday`: *[Required]* (string).
-        - `email`: *[Required]* (string).
-    - **403 Forbidden**, when original password is not correct.
+        - `id`: (integer).
+        - `name`: (string).
+        - `sex`: (integer).
+        - `birthday`: (string).
+        - `email`: (string).
+    - **403 Forbidden**, when original password is not correct:
         - `reason`: (string) The reason why forbidden.
 
 ## Friend
@@ -101,7 +113,7 @@ Manage the friendship between the login user and other users.
     - `session`: *[Required]* (string) The session key get from [session](#session).
     - `email`: *[Required]* (string) The email of the user to invite.
 - **Return**:
-    - **200 OK**, when success.
+    - **201 Created**, when success.
     - **404 Not Found**, when the email is not registered by any user.
 
 #### [PUT] `/friend`
@@ -175,8 +187,12 @@ Notice that a friend list may not be delete because this may affect posts relate
     - `content`: *[Required]* (json array of integer) The ids of users that are going to be in this list.
     - `name`: *[Optional]* (string) The name of this list.
 - **Return**:
-    - **200 OK**, when success.
-    - **404 Not Found**, when the friendlist id does not correspond to any friendlist of the login user.
+    - **201 Created**, when success:
+        - `id`: (integer) the id of the friendlist.
+        - `name`: (string) the name of the friendlist.
+        - `last_modify`: (string) the time last modification occurred.
+        - `content`: (array) an array of friends (`id`, `name`, `sex`, `email`).
+    - **404 Not Found**, when some ids of friends does not correspond to any friend of the login user.
 
 #### [PUT] `/friendlist`
 - **Description**: Modify a friendlist. **Notice that this modification will affect those posts associated with the modified list.**
@@ -187,8 +203,12 @@ Notice that a friend list may not be delete because this may affect posts relate
     - `content`: *[Optional]* (json array of integer) The ids of users that are going to be in this list.
     - `name`: *[Optional]* (string) The name of this list.
 - **Return**:
-    - **200 OK**, when success.
-    - **404 Not Found**, when the friendlist id does not correspond to any friendlist of the login user.
+    - **200 OK**, when success:
+        - `id`: (integer) the id of the friendlist.
+        - `name`: (string) the name of the friendlist.
+        - `last_modify`: (string) the time last modification occurred.
+        - `content`: (array) an array of friends (`id`, `name`, `sex`, `email`).
+    - **404 Not Found**, when the friendlist id does not correspond to any friendlist of the login user, or some ids of friends does not correspond to any friend of the login user.
 
 ### /friendlist/content
 #### [GET] `/friendlist/content/`
@@ -199,4 +219,8 @@ Notice that a friend list may not be delete because this may affect posts relate
     - `list_id`: *[Required]* (integer) The id of the friendlist to view.
 - **Return**:
     - **200 OK**, when success:
-        - an array of friends (`id`, `name`, `sex`, `email`).
+        - `id`: (integer) the id of the friendlist.
+        - `name`: (string) the name of the friendlist.
+        - `last_modify`: (string) the time last modification occurred.
+        - `content`: (array) an array of friends (`id`, `name`, `sex`, `email`).
+    - **404 Not Found**, when the friendlist id does not correspond to any friendlist of the login user.
