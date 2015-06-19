@@ -17,7 +17,7 @@
 ## Implementation
 [Database design](database-model)
 
-Model
+[Models](models)
 
 Controller
 
