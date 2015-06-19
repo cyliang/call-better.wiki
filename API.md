@@ -63,29 +63,14 @@ Fetch or update user account information in this section.
         - `birthday`: *[Required]* (string).
         - `email`: *[Required]* (string).
 
-### account/name
-#### [PUT] `/account/name`
-- **Description**: Change name of the user.
-- **Method**: *PUT*
-- **Arguments**:
-    - `session`: *[Required]* (string) The session key get from [session](#session).
-    - `name`: *[Required]* (string) The new name to change for some users.
-- **Return**:
-    - **200 OK**, when success:
-        - `name`: *[Required]* (string).
-        - `sex`: *[Required]* (integer).
-        - `birthday`: *[Required]* (string).
-        - `email`: *[Required]* (string).
-
-
-### account/password:
-#### [PUT] `/account/password`
-- **Description**: Change password of the user.
+#### [PUT] `/account`
+- **Description**: Change the profile of the user.
 - **Method**: *PUT*
 - **Arguments**:
     - `session`: *[Required]* (string) The session key get from [session](#session).
     - `old_password`: *[Required]* (string) The original password of the user.
-    - `new_password`: *[Required]* (string) The new password to change for the user.
+    - `name`: *[Optional]* (string) The new name to change for some users.
+    - `new_password`: *[Optional]* (string) The new password to change for the user.
 - **Return**:
     - **200 OK**, when success:
         - `name`: *[Required]* (string).
@@ -169,3 +154,49 @@ Manage the friendship between the login user and other users.
 - **Return**:
     - **200 OK**, when success:
         - an array of the users who are requesting a friendship with the login user (`friendship_id`, `name`, `sex`, `email`).
+
+## Friend List
+Notice that a friend list may not be delete because this may affect posts related to the list.
+
+#### [GET] `/friendlist`
+- **Description**: Get a list of friendlists create by the login user.
+- **Method**: *GET*
+- **Arguments**:
+    - `session`: *[Required]* (string) The session key get from [session](#session).
+- **Return**:
+    - **200 OK**, when success:
+        - an array of friendlists (id, name, last_modify).
+
+#### [POST] `/friendlist`
+- **Description**: Create a new friendlist.
+- **Method**: *POST*
+- **Arguments**:
+    - `session`: *[Required]* (string) The session key get from [session](#session).
+    - `content`: *[Required]* (json array of integer) The ids of users that are going to be in this list.
+    - `name`: *[Optional]* (string) The name of this list.
+- **Return**:
+    - **200 OK**, when success.
+    - **404 Not Found**, when the friendlist id does not correspond to any friendlist of the login user.
+
+#### [PUT] `/friendlist`
+- **Description**: Modify a friendlist. **Notice that this modification will affect those posts associated with the modified list.**
+- **Method**: *PUT*
+- **Arguments**:
+    - `session`: *[Required]* (string) The session key get from [session](#session).
+    - `list_id`: *[Required]* (integer) The id of the friendlist to modify.
+    - `content`: *[Optional]* (json array of integer) The ids of users that are going to be in this list.
+    - `name`: *[Optional]* (string) The name of this list.
+- **Return**:
+    - **200 OK**, when success.
+    - **404 Not Found**, when the friendlist id does not correspond to any friendlist of the login user.
+
+### /friendlist/content
+#### [GET] `/friendlist/content/`
+- **Description**: Get the content of a friendlist create by the login user.
+- **Method**: *GET*
+- **Arguments**:
+    - `session`: *[Required]* (string) The session key get from [session](#session).
+    - `list_id`: *[Required]* (integer) The id of the friendlist to view.
+- **Return**:
+    - **200 OK**, when success:
+        - an array of friends (`id`, `name`, `sex`, `email`).
