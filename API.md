@@ -328,3 +328,18 @@ Notice that a friend list may not be delete because this may affect posts relate
 - **Return**:
     - **204 No Content**, when success.
     - **404 Not Found**, when the post id does not correspond to any post the login user can see.
+
+## Wall
+A wall is a place full of posts.
+
+#### [GET] `/wall`
+- **Description**: Get posts on the wall of the login user.
+- **Method**: *GET*
+- **Arguments**:
+    - `session`: *[Required]* (string) The session key get from [session](#session).
+    - `start_by`: *[Optional]* (integer) Default is 0.
+    - `count`: *[Optional]* (integer) Default is 10.
+- **Return**:
+    - **200 OK**, when success:
+        - (array) An array of posts (id, creator, creator_id, content, like_count, response_count, time).
+
