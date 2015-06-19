@@ -9,8 +9,6 @@
 
 [Friend](API#friend)
 
-[Friend List](API#friend-list)
-
 [Post](API#post)
 
 [Wall](API#wall)
