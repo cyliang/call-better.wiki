@@ -8,7 +8,7 @@ The project can be found at <https://editor.ponyorm.com/user/cyliang/CallBetter>
 
 ## The ER-Model
 
-![](http://i.imgur.com/M0uPDMF.png?1)
+![](http://i.imgur.com/v8tOYlD.png?1)
 
 ## The SQL (MySQL)
 
@@ -25,7 +25,9 @@ CREATE TABLE `user` (
 
 CREATE TABLE `friendlist` (
   `id` INTEGER PRIMARY KEY AUTO_INCREMENT,
-  `creater` INTEGER NOT NULL
+  `creater` INTEGER NOT NULL,
+  `name` VARCHAR(255),
+  `last_modify` DATETIME NOT NULL
 );
 
 CREATE INDEX `idx_friendlist__creater` ON `friendlist` (`creater`);
