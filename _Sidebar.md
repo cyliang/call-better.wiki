@@ -8,6 +8,8 @@
 [Account](API#account)
 
 [Friend](API#friend)
+
+[Friend List](API#friend-list)
 ## Implementation
 [Database design](database-model)
 
