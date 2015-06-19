@@ -8,7 +8,7 @@ The project can be found at <https://editor.ponyorm.com/user/cyliang/CallBetter>
 
 ## The ER-Model
 
-![](http://i.imgur.com/Ht9dYkH.png?1)
+![](http://i.imgur.com/S5nm3C4.png?1)
 
 ## The SQL (MySQL)
 
@@ -22,17 +22,6 @@ CREATE TABLE `user` (
   `email` VARCHAR(255) UNIQUE NOT NULL,
   `password` VARCHAR(255) NOT NULL
 );
-
-CREATE TABLE `friendlist` (
-  `id` INTEGER PRIMARY KEY AUTO_INCREMENT,
-  `creater` INTEGER NOT NULL,
-  `name` VARCHAR(255),
-  `last_modify` DATETIME NOT NULL
-);
-
-CREATE INDEX `idx_friendlist__creater` ON `friendlist` (`creater`);
-
-ALTER TABLE `friendlist` ADD CONSTRAINT `fk_friendlist__creater` FOREIGN KEY (`creater`) REFERENCES `user` (`id`);
 
 CREATE TABLE `friendship` (
   `id` INTEGER PRIMARY KEY AUTO_INCREMENT,
@@ -66,40 +55,30 @@ ALTER TABLE `chatmessage` ADD CONSTRAINT `fk_chatmessage__involver` FOREIGN KEY 
 
 ALTER TABLE `chatmessage` ADD CONSTRAINT `fk_chatmessage__speaker` FOREIGN KEY (`speaker`) REFERENCES `user` (`id`);
 
-CREATE TABLE `friendlistcontent` (
-  `id` INTEGER PRIMARY KEY AUTO_INCREMENT,
-  `list_id` INTEGER NOT NULL,
-  `friendship` INTEGER NOT NULL
-);
-
-CREATE INDEX `idx_friendlistcontent__friendship` ON `friendlistcontent` (`friendship`);
-
-CREATE INDEX `idx_friendlistcontent__list_id` ON `friendlistcontent` (`list_id`);
-
-ALTER TABLE `friendlistcontent` ADD CONSTRAINT `fk_friendlistcontent__friendship` FOREIGN KEY (`friendship`) REFERENCES `friendship` (`id`);
-
-ALTER TABLE `friendlistcontent` ADD CONSTRAINT `fk_friendlistcontent__list_id` FOREIGN KEY (`list_id`) REFERENCES `friendlist` (`id`);
-
 CREATE TABLE `post` (
   `id` INTEGER PRIMARY KEY AUTO_INCREMENT,
   `creater` INTEGER NOT NULL,
-  `visibility` INTEGER,
-  `must_see` INTEGER NOT NULL,
   `content` LONGTEXT NOT NULL,
   `time` DATETIME NOT NULL
 );
 
 CREATE INDEX `idx_post__creater` ON `post` (`creater`);
 
-CREATE INDEX `idx_post__must_see` ON `post` (`must_see`);
-
-CREATE INDEX `idx_post__visibility` ON `post` (`visibility`);
-
 ALTER TABLE `post` ADD CONSTRAINT `fk_post__creater` FOREIGN KEY (`creater`) REFERENCES `user` (`id`);
 
-ALTER TABLE `post` ADD CONSTRAINT `fk_post__must_see` FOREIGN KEY (`must_see`) REFERENCES `friendlist` (`id`);
+CREATE TABLE `additional_viewer` (
+  `id` INTEGER PRIMARY KEY AUTO_INCREMENT,
+  `post` INTEGER NOT NULL,
+  `user` INTEGER NOT NULL
+);
 
-ALTER TABLE `post` ADD CONSTRAINT `fk_post__visibility` FOREIGN KEY (`visibility`) REFERENCES `friendlist` (`id`);
+CREATE INDEX `idx_additional_viewer__post` ON `additional_viewer` (`post`);
+
+CREATE INDEX `idx_additional_viewer__user` ON `additional_viewer` (`user`);
+
+ALTER TABLE `additional_viewer` ADD CONSTRAINT `fk_additional_viewer__post` FOREIGN KEY (`post`) REFERENCES `post` (`id`);
+
+ALTER TABLE `additional_viewer` ADD CONSTRAINT `fk_additional_viewer__user` FOREIGN KEY (`user`) REFERENCES `user` (`id`);
 
 CREATE TABLE `like` (
   `id` INTEGER PRIMARY KEY AUTO_INCREMENT,
