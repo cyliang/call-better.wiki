@@ -10,6 +10,8 @@
 [Friend](API#friend)
 
 [Friend List](API#friend-list)
+
+[Post](API#post)
 ## Implementation
 [Database design](database-model)
 
