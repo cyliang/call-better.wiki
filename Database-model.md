@@ -8,7 +8,7 @@ The project can be found at <https://editor.ponyorm.com/user/cyliang/CallBetter>
 
 ## The ER-Model
 
-![](http://i.imgur.com/v8tOYlD.png?1)
+![](http://i.imgur.com/Ht9dYkH.png?1)
 
 ## The SQL (MySQL)
 
@@ -83,7 +83,7 @@ ALTER TABLE `friendlistcontent` ADD CONSTRAINT `fk_friendlistcontent__list_id` F
 CREATE TABLE `post` (
   `id` INTEGER PRIMARY KEY AUTO_INCREMENT,
   `creater` INTEGER NOT NULL,
-  `visibility` INTEGER NOT NULL,
+  `visibility` INTEGER,
   `must_see` INTEGER NOT NULL,
   `content` LONGTEXT NOT NULL,
   `time` DATETIME NOT NULL
@@ -97,7 +97,7 @@ CREATE INDEX `idx_post__visibility` ON `post` (`visibility`);
 
 ALTER TABLE `post` ADD CONSTRAINT `fk_post__creater` FOREIGN KEY (`creater`) REFERENCES `user` (`id`);
 
-ALTER TABLE `post` ADD CONSTRAINT `fk_post__must_see` FOREIGN KEY (`must_see`) REFERENCES `friendship` (`id`);
+ALTER TABLE `post` ADD CONSTRAINT `fk_post__must_see` FOREIGN KEY (`must_see`) REFERENCES `friendlist` (`id`);
 
 ALTER TABLE `post` ADD CONSTRAINT `fk_post__visibility` FOREIGN KEY (`visibility`) REFERENCES `friendlist` (`id`);
 
