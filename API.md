@@ -256,6 +256,16 @@ Notice that a friend list may not be delete because this may affect posts relate
         - `time`: (string)
     - **404 Not Found**, when any id present in the arguments are not acceptable.
 
+#### [DELETE] `/post`
+- **Description**: Delete a post.
+- **Method**: *GET*
+- **Arguments**:
+    - `session`: *[Required]* (string) The session key get from [session](#session).
+    - `post_id`: *[Required]* (integer) The id of the post.
+- **Return**:
+    - **204 No Content**, when success.
+    - **404 Not Found**, when the post id does not correspond to any post of the login user.
+
 ### /post/view
 #### [GET] `/post/view`
 - **Description**: Get the detail of a post.
@@ -342,4 +352,3 @@ A wall is a place full of posts.
 - **Return**:
     - **200 OK**, when success:
         - (array) An array of posts (id, creator, creator_id, content, like_count, response_count, time).
-
