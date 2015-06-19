@@ -17,19 +17,13 @@ Manage the profile of an user, user registration, and user login.
 #### modify_info
 
 ## Friend_model
-Manage things about friendship and friendlist.
+Manage things about friendship.
 
-### For Friendship
+#### find_users
 #### get_friends
 #### make_invitation
 #### response_invitation
 #### delete_friend
-
-### For Friendlist
-#### get_friendlists
-#### create_friendlist
-#### modify_friendlist
-#### view_friendlist
 
 ## Post_model
 Manage the wall and all about post, including response and like.
