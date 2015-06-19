@@ -211,7 +211,7 @@ Notice that a friend list may not be delete because this may affect posts relate
     - **404 Not Found**, when the friendlist id does not correspond to any friendlist of the login user, or some ids of friends does not correspond to any friend of the login user.
 
 ### /friendlist/content
-#### [GET] `/friendlist/content/`
+#### [GET] `/friendlist/content`
 - **Description**: Get the content of a friendlist create by the login user.
 - **Method**: *GET*
 - **Arguments**:
@@ -224,3 +224,107 @@ Notice that a friend list may not be delete because this may affect posts relate
         - `last_modify`: (string) the time last modification occurred.
         - `content`: (array) an array of friends (`id`, `name`, `sex`, `email`).
     - **404 Not Found**, when the friendlist id does not correspond to any friendlist of the login user.
+
+## Post
+#### [GET] `/post`
+- **Description**: Get posts of an user.
+- **Method**: *GET*
+- **Arguments**:
+    - `session`: *[Required]* (string) The session key get from [session](#session).
+    - `user_id`: *[Required]* (string or integer) "self" or the user id whose posts to get.
+    - `start_by`: *[Optional]* (integer) Default is 0.
+    - `count`: *[Optional]* (integer) Default is 10.
+- **Return**:
+    - **200 OK**, when success:
+        - (array) An array of posts (id, creator, creator_id, content, like_count, response_count, time).
+    - **404 Not Found**, when the user id does not correspond to any friend of the login user.
+
+#### [POST] `/post`
+- **Description**: Make a post by the login user. The visibility may relate to an exist friendlist or a new list created along with the post.
+- **Method**: *POST*
+- **Arguments**:
+    - `session`: *[Required]* (string) The session key get from [session](#session).
+    - `content`: *[Required]* (string) The content of the post.
+    - `visible_list`: *[Required]* (string, integer, or array) "all", id of an exist friendlist, or an array of friend ids.
+    - `must_see_list`: *[Optional]* (integer or array) Id of an exist friendlist or an array of friend ids.
+- **Return**:
+    - **201 Created**, when success:
+        - `id`: (integer)
+        - `creator`: (string)
+        - `creator_id`: (integer)
+        - `content`: (string)
+        - `time`: (string)
+    - **404 Not Found**, when any id present in the arguments are not acceptable.
+
+### /post/view
+#### [GET] `/post/view`
+- **Description**: Get the detail of a post.
+- **Method**: *GET*
+- **Arguments**:
+    - `session`: *[Required]* (string) The session key get from [session](#session).
+    - `post_id`: *[Required]* (integer) The id of the post.
+- **Return**:
+    - **200 OK**, when success:
+        - `id`: (integer)
+        - `creator`: (string)
+        - `creator_id`: (integer)
+        - `content`: (string)
+        - `time`: (string)
+        - `visible_list`: (array) Only available on posts by the login user.
+        - `must_see_list`: (array) Only available on posts by the login user.
+        - `responses`: (array) An array of responses to this post (id, creator, creator_id, content, time).
+        - `likes`: (array) An array of likes to this post (id, creator, creator_id).
+    - **404 Not Found**, when the post id does not correspond to any post the login user can see.
+
+### /post/response
+#### [POST] `/post/response`
+- **Description**: Response to a post.
+- **Method**: *POST*
+- **Arguments**:
+    - `session`: *[Required]* (string) The session key get from [session](#session).
+    - `post_id`: *[Required]* (integer) The id of the post to response.
+    - `content`: *[Required]* (string) The content of the response.
+- **Return**:
+    - **201 Created**, when success:
+        - `id`: (integer)
+        - `creator`: (string)
+        - `creator_id`: (integer)
+        - `content`: (string)
+        - `time`: (string)
+        - `post`: (object) (id, creator, creator_id, content, like_count, response_count, time)
+    - **404 Not Found**, when the post id does not correspond to any post the login user can see.
+
+#### [DELETE] `/post/response`
+- **Description**: Remove a response to a post.
+- **Method**: *DELETE*
+- **Arguments**:
+    - `session`: *[Required]* (string) The session key get from [session](#session).
+    - `response_id`: *[Required]* (integer) The id of response.
+- **Return**:
+    - **204 No Content**, when success.
+    - **404 Not Found**, when the response id does not correspond to any response made by the login user.
+
+### /post/like
+#### [POST] `/post/like`
+- **Description**: Like to a post.
+- **Method**: *POST*
+- **Arguments**:
+    - `session`: *[Required]* (string) The session key get from [session](#session).
+    - `post_id`: *[Required]* (integer) The id of the post to like.
+- **Return**:
+    - **201 Created**, when success:
+        - `id`: (integer)
+        - `creator`: (string)
+        - `creator_id`: (integer)
+        - `like_count`: (integer)
+    - **404 Not Found**, when the post id does not correspond to any post the login user can see.
+
+#### [DELETE] `/post/like`
+- **Description**: Remove a like to a post.
+- **Method**: *DELETE*
+- **Arguments**:
+    - `session`: *[Required]* (string) The session key get from [session](#session).
+    - `post_id`: *[Required]* (integer) The id of the post to dislike.
+- **Return**:
+    - **204 No Content**, when success.
+    - **404 Not Found**, when the post id does not correspond to any post the login user can see.
