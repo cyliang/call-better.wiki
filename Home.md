@@ -31,7 +31,7 @@ Call-better server communicates clients by **RESTful API**, **socket**, and **We
 
 The **RESTful server** is constructed on the PHP framework [CodeIgniter](http://www.codeigniter.com/), an MVC website framework, along with its library [CodeIgniter Rest Server](https://github.com/chriskacerguis/codeigniter-restserver).
 - [Database design](database-model)
-- Model
+- [Models](models)
 - Controller
 
 The **socket and Websocket server**, for chat server, is constructed on the Python framework [Tornado](http://www.tornadoweb.org/).
