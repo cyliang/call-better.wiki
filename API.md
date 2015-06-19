@@ -1,6 +1,8 @@
 # Usage and API
 The APIs of call-better are established on **RESTful API**. The APIs are divided into the following sections and possibly some sub-sections. Make API calls by making **RESTful methods** to the URL `http://<call-better-url>/<section>[/<sub-section>]`.
 
+For each API call, passing incorrect argument may cause a `400 Bad Request` status code, and some reasons such as no valid session key may cause a `403 Forbidden` status code.
+
 ## Session
 Each client application running on each device is recognized as a **session**. The client memorizes the **session key** and includes the key in every API call.
 
@@ -102,19 +104,24 @@ Manage the friendship between the login user and other users.
     - `session`: *[Required]* (string) The session key get from [session](#session).
 - **Return**:
     - **200 OK**, when success:
-        - `friends`: an array of current friends (`id`, `name`, `sex`, `email`).
-        - `inviting`: an array of emails of users being invited by the login user.
-        - `invited`: an array of the users who are requesting a friendship with the login user (`friendship_id`, `name`, `sex`, `email`).
+        - `friends`: an array of current friends (`friendship_id`, `user_id`, `name`, `sex`, `email`).
+        - `inviting`: an array of users being invited by the login user (`friendship_id`, `user_id`, `name`, `email`, `sex`).
+        - `invited`: an array of the users who are requesting a friendship with the login user (`friendship_id`, `user_id`, `name`, `sex`, `email`).
 
 #### [POST] `/friend`
 - **Description**: Make a friendship invitation to an user by its email.
 - **Method**: *POST*
 - **Arguments**:
     - `session`: *[Required]* (string) The session key get from [session](#session).
-    - `email`: *[Required]* (string) The email of the user to invite.
+    - `user_id`: *[Required]* (integer) The id of the user to invite.
 - **Return**:
     - **201 Created**, when success.
-    - **404 Not Found**, when the email is not registered by any user.
+        - `friendship_id`
+        - `user_id`
+        - `name`
+        - `sex`
+        - `email`
+    - **404 Not Found**, when the id is not valid.
 
 #### [PUT] `/friend`
 - **Description**: Accept or refuse a friendship invitation.
@@ -145,7 +152,7 @@ Manage the friendship between the login user and other users.
     - `session`: *[Required]* (string) The session key get from [session](#session).
 - **Return**:
     - **200 OK**, when success:
-        - an array of current friends (`id`, `name`, `sex`, `email`).
+        - an array of current friends (`friendship_id`, `user_id`, `name`, `sex`, `email`).
 
 ### /friend/inviting
 #### [GET] `/friend/inviting`
@@ -155,7 +162,7 @@ Manage the friendship between the login user and other users.
     - `session`: *[Required]* (string) The session key get from [session](#session).
 - **Return**:
     - **200 OK**, when success:
-        - an array of emails of users being invited by the login user.
+        - an array of users being invited by the login user (`friendship_id`, `user_id`, `name`, `email`, `sex`).
 
 ### /friend/invited
 #### [GET] `/friend/invited`
@@ -165,65 +172,19 @@ Manage the friendship between the login user and other users.
     - `session`: *[Required]* (string) The session key get from [session](#session).
 - **Return**:
     - **200 OK**, when success:
-        - an array of the users who are requesting a friendship with the login user (`friendship_id`, `name`, `sex`, `email`).
+        - an array of the users who are requesting a friendship with the login user (`friendship_id`, `user_id`, `name`, `sex`, `email`).
 
-## Friend List
-Notice that a friend list may not be delete because this may affect posts related to the list.
-
-#### [GET] `/friendlist`
-- **Description**: Get a list of friendlists create by the login user.
+### /friend/find
+#### [GET] `/friend/find`
+- **Description**: Get a list of users that match the user search.
 - **Method**: *GET*
 - **Arguments**:
     - `session`: *[Required]* (string) The session key get from [session](#session).
+    - `name`: *[Required]* (string) The entire or partial name of users to find.
 - **Return**:
-    - **200 OK**, when success:
-        - an array of friendlists (id, name, last_modify).
-
-#### [POST] `/friendlist`
-- **Description**: Create a new friendlist.
-- **Method**: *POST*
-- **Arguments**:
-    - `session`: *[Required]* (string) The session key get from [session](#session).
-    - `content`: *[Required]* (json array of integer) The ids of users that are going to be in this list.
-    - `name`: *[Optional]* (string) The name of this list.
-- **Return**:
-    - **201 Created**, when success:
-        - `id`: (integer) the id of the friendlist.
-        - `name`: (string) the name of the friendlist.
-        - `last_modify`: (string) the time last modification occurred.
-        - `content`: (array) an array of friends (`id`, `name`, `sex`, `email`).
-    - **404 Not Found**, when some ids of friends does not correspond to any friend of the login user.
-
-#### [PUT] `/friendlist`
-- **Description**: Modify a friendlist. **Notice that this modification will affect those posts associated with the modified list.**
-- **Method**: *PUT*
-- **Arguments**:
-    - `session`: *[Required]* (string) The session key get from [session](#session).
-    - `list_id`: *[Required]* (integer) The id of the friendlist to modify.
-    - `content`: *[Optional]* (json array of integer) The ids of users that are going to be in this list.
-    - `name`: *[Optional]* (string) The name of this list.
-- **Return**:
-    - **200 OK**, when success:
-        - `id`: (integer) the id of the friendlist.
-        - `name`: (string) the name of the friendlist.
-        - `last_modify`: (string) the time last modification occurred.
-        - `content`: (array) an array of friends (`id`, `name`, `sex`, `email`).
-    - **404 Not Found**, when the friendlist id does not correspond to any friendlist of the login user, or some ids of friends does not correspond to any friend of the login user.
-
-### /friendlist/content
-#### [GET] `/friendlist/content`
-- **Description**: Get the content of a friendlist create by the login user.
-- **Method**: *GET*
-- **Arguments**:
-    - `session`: *[Required]* (string) The session key get from [session](#session).
-    - `list_id`: *[Required]* (integer) The id of the friendlist to view.
-- **Return**:
-    - **200 OK**, when success:
-        - `id`: (integer) the id of the friendlist.
-        - `name`: (string) the name of the friendlist.
-        - `last_modify`: (string) the time last modification occurred.
-        - `content`: (array) an array of friends (`id`, `name`, `sex`, `email`).
-    - **404 Not Found**, when the friendlist id does not correspond to any friendlist of the login user.
+    - **200 OK**, when success and found:
+        - an array of the users that match the condition (`user_id`, `name`, `sex`, `email`).
+    - **404 Not Found**, when none of users match the condition.
 
 ## Post
 #### [GET] `/post`
@@ -240,13 +201,12 @@ Notice that a friend list may not be delete because this may affect posts relate
     - **404 Not Found**, when the user id does not correspond to any friend of the login user.
 
 #### [POST] `/post`
-- **Description**: Make a post by the login user. The visibility may relate to an exist friendlist or a new list created along with the post.
+- **Description**: Make a post by the login user.
 - **Method**: *POST*
 - **Arguments**:
     - `session`: *[Required]* (string) The session key get from [session](#session).
     - `content`: *[Required]* (string) The content of the post.
-    - `visible_list`: *[Required]* (string, integer, or array) "all", id of an exist friendlist, or an array of friend ids.
-    - `must_see_list`: *[Optional]* (integer or array) Id of an exist friendlist or an array of friend ids.
+    - `additional_viewers`: *[Optional]* (array) An array of user ids.
 - **Return**:
     - **201 Created**, when success:
         - `id`: (integer)
@@ -280,8 +240,7 @@ Notice that a friend list may not be delete because this may affect posts relate
         - `creator_id`: (integer)
         - `content`: (string)
         - `time`: (string)
-        - `visible_list`: (array) Only available on posts by the login user.
-        - `must_see_list`: (array) Only available on posts by the login user.
+        - `additional_viewers`: (array) Only available on posts of the login user.
         - `responses`: (array) An array of responses to this post (id, creator, creator_id, content, time).
         - `likes`: (array) An array of likes to this post (id, creator, creator_id).
     - **404 Not Found**, when the post id does not correspond to any post the login user can see.
