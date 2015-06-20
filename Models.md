@@ -22,7 +22,6 @@ Manage things about friendship.
 #### find_users
 #### get_friends
 #### make_invitation
-#### response_invitation
 #### delete_friend
 
 ## Post_model
