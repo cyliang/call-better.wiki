@@ -1,18 +1,20 @@
 # Usage and API
 The APIs of call-better are established on **RESTful API**. The APIs are divided into the following sections and possibly some sub-sections. Make API calls by making **RESTful methods** to the URL `http://<call-better-url>/<section>[/<sub-section>]`.
 
-For each API call, passing incorrect argument may cause a `400 Bad Request` status code, and some reasons such as no valid session key may cause a `403 Forbidden` status code.
+For all the following APIs, except for [Session](#session), the HTTP request must contains a header `X-API-SESSION: the_session_key`. For each API call, passing incorrect argument may cause a `400 Bad Request` status code, and some reasons such as no valid session key may cause a `403 Forbidden` status code.
+
+For each **GET** request, pass arguments through *URL query string*. For each **DELETE** request, pass arguments by simply appending it on the URL.
 
 ## Session
 Each client application running on each device is recognized as a **session**. The client memorizes the **session key** and includes the key in every API call.
 
-#### [GET] `/session?device_info=XXX`
+#### [POST] `/session`
 - **Description**: Every client application has to use this API call to get a session key in order to make other API calls.
-- **Method**: *GET*
+- **Method**: *POST*
 - **Arguments**:
     - `device_info`: *[Required]* (string) The device info that make user recognize where the session belongs.
 - **Return**:
-    - **200 OK**, when success:
+    - **201 Created**, when success:
         - `session_key`: (string) A fresh session key never used by other.
 
 ## Login
@@ -23,7 +25,6 @@ Login section provides 2 sub-sections, **login** and **register**. After a succe
 - **Description**: Login an existing user by its email and password.
 - **Method**: *POST*
 - **Arguments**:
-    - `session`: *[Required]* (string) The session key get from [session](#session).
     - `email`: *[Required]* (string) The user's email.
     - `password`: *[Required]* (string) The user's password.
 - **Return**:
@@ -40,7 +41,6 @@ Login section provides 2 sub-sections, **login** and **register**. After a succe
 - **Description**: Register a new user.
 - **Method**: *POST*
 - **Arguments**:
-    - `session`: *[Required]* (string) The session key get from [session](#session).
     - `name`: *[Required]* (string) The name of the new user.
     - `sex`: *[Required]* (integer) The sex of the new user. `0` for male and `1` for female.
     - `birthday`: *[Required]* (string) The birthday of the new user.
@@ -66,8 +66,7 @@ Fetch or update user account information in this section.
 #### [GET] `/account`
 - **Description**: Fetch all the user information.
 - **Method**: *GET*
-- **Arguments**:
-    - `session`: *[Required]* (string) The session key get from [session](#session).
+- **Arguments**: None
 - **Return**:
     - **200 OK**, when success:
         - `id`: (integer).
@@ -80,7 +79,6 @@ Fetch or update user account information in this section.
 - **Description**: Change the profile of the user.
 - **Method**: *PUT*
 - **Arguments**:
-    - `session`: *[Required]* (string) The session key get from [session](#session).
     - `old_password`: *[Required]* (string) The original password of the user.
     - `name`: *[Optional]* (string) The new name to change for some users.
     - `new_password`: *[Optional]* (string) The new password to change for the user.
@@ -100,8 +98,7 @@ Manage the friendship between the login user and other users.
 #### [GET] `/friend`
 - **Description**: Get a complete friend list of the login user, including those waiting for acceptation.
 - **Method**: *GET*
-- **Arguments**:
-    - `session`: *[Required]* (string) The session key get from [session](#session).
+- **Arguments**: None
 - **Return**:
     - **200 OK**, when success:
         - `friends`: an array of current friends (`friendship_id`, `user_id`, `name`, `sex`, `email`).
@@ -112,7 +109,6 @@ Manage the friendship between the login user and other users.
 - **Description**: Make a friendship invitation to an user by its email.
 - **Method**: *POST*
 - **Arguments**:
-    - `session`: *[Required]* (string) The session key get from [session](#session).
     - `user_id`: *[Required]* (integer) The id of the user to invite.
 - **Return**:
     - **201 Created**, when success.
@@ -127,18 +123,16 @@ Manage the friendship between the login user and other users.
 - **Description**: Accept or refuse a friendship invitation.
 - **Method**: *PUT*
 - **Arguments**:
-    - `session`: *[Required]* (string) The session key get from [session](#session).
     - `friendship_id`: *[Required]* (integer) The id of the friendship to accept or refuse.
     - `answer`: *[Required]* (string) `accept` or `refuse`.
 - **Return**:
     - **200 OK**, when success.
     - **404 Not Found**, when the friendship id does not correspond to any invitation to the login user.
 
-#### [DELETE] `/friend`
+#### [DELETE] `/friend/<user_id>`
 - **Description**: Remove a friendship between another user.
 - **Method**: *DELETE*
 - **Arguments**:
-    - `session`: *[Required]* (string) The session key get from [session](#session).
     - `user_id`: *[Required]* (integer) The id of the user to break up.
 - **Return**:
     - **204 No Content**, when success.
@@ -148,8 +142,7 @@ Manage the friendship between the login user and other users.
 #### [GET] `/friend/current`
 - **Description**: Get a list of current friends of the login user.
 - **Method**: *GET*
-- **Arguments**:
-    - `session`: *[Required]* (string) The session key get from [session](#session).
+- **Arguments**: None
 - **Return**:
     - **200 OK**, when success:
         - an array of current friends (`friendship_id`, `user_id`, `name`, `sex`, `email`).
@@ -158,8 +151,7 @@ Manage the friendship between the login user and other users.
 #### [GET] `/friend/inviting`
 - **Description**: Get a list of users being invited by the login user.
 - **Method**: *GET*
-- **Arguments**:
-    - `session`: *[Required]* (string) The session key get from [session](#session).
+- **Arguments**: None
 - **Return**:
     - **200 OK**, when success:
         - an array of users being invited by the login user (`friendship_id`, `user_id`, `name`, `email`, `sex`).
@@ -168,8 +160,7 @@ Manage the friendship between the login user and other users.
 #### [GET] `/friend/invited`
 - **Description**: Get a list of friendship invitation to the login user.
 - **Method**: *GET*
-- **Arguments**:
-    - `session`: *[Required]* (string) The session key get from [session](#session).
+- **Arguments**: None
 - **Return**:
     - **200 OK**, when success:
         - an array of the users who are requesting a friendship with the login user (`friendship_id`, `user_id`, `name`, `sex`, `email`).
@@ -179,7 +170,6 @@ Manage the friendship between the login user and other users.
 - **Description**: Get a list of users that match the user search.
 - **Method**: *GET*
 - **Arguments**:
-    - `session`: *[Required]* (string) The session key get from [session](#session).
     - `name`: *[Required]* (string) The entire or partial name of users to find.
 - **Return**:
     - **200 OK**, when success and found:
@@ -191,7 +181,6 @@ Manage the friendship between the login user and other users.
 - **Description**: Get posts of an user.
 - **Method**: *GET*
 - **Arguments**:
-    - `session`: *[Required]* (string) The session key get from [session](#session).
     - `user_id`: *[Required]* (string or integer) "self" or the user id whose posts to get.
     - `start_by`: *[Optional]* (integer) Default is 0.
     - `count`: *[Optional]* (integer) Default is 10.
@@ -204,7 +193,6 @@ Manage the friendship between the login user and other users.
 - **Description**: Make a post by the login user.
 - **Method**: *POST*
 - **Arguments**:
-    - `session`: *[Required]* (string) The session key get from [session](#session).
     - `content`: *[Required]* (string) The content of the post.
     - `additional_viewers`: *[Optional]* (array) An array of user ids.
 - **Return**:
@@ -220,7 +208,6 @@ Manage the friendship between the login user and other users.
 - **Description**: Delete a post.
 - **Method**: *GET*
 - **Arguments**:
-    - `session`: *[Required]* (string) The session key get from [session](#session).
     - `post_id`: *[Required]* (integer) The id of the post.
 - **Return**:
     - **204 No Content**, when success.
@@ -231,7 +218,6 @@ Manage the friendship between the login user and other users.
 - **Description**: Get the detail of a post.
 - **Method**: *GET*
 - **Arguments**:
-    - `session`: *[Required]* (string) The session key get from [session](#session).
     - `post_id`: *[Required]* (integer) The id of the post.
 - **Return**:
     - **200 OK**, when success:
@@ -250,7 +236,6 @@ Manage the friendship between the login user and other users.
 - **Description**: Response to a post.
 - **Method**: *POST*
 - **Arguments**:
-    - `session`: *[Required]* (string) The session key get from [session](#session).
     - `post_id`: *[Required]* (integer) The id of the post to response.
     - `content`: *[Required]* (string) The content of the response.
 - **Return**:
@@ -263,11 +248,10 @@ Manage the friendship between the login user and other users.
         - `post`: (object) (id, creator, creator_id, content, like_count, response_count, time)
     - **404 Not Found**, when the post id does not correspond to any post the login user can see.
 
-#### [DELETE] `/post/response`
+#### [DELETE] `/post/response/<response_id>`
 - **Description**: Remove a response to a post.
 - **Method**: *DELETE*
 - **Arguments**:
-    - `session`: *[Required]* (string) The session key get from [session](#session).
     - `response_id`: *[Required]* (integer) The id of response.
 - **Return**:
     - **204 No Content**, when success.
@@ -278,7 +262,6 @@ Manage the friendship between the login user and other users.
 - **Description**: Like to a post.
 - **Method**: *POST*
 - **Arguments**:
-    - `session`: *[Required]* (string) The session key get from [session](#session).
     - `post_id`: *[Required]* (integer) The id of the post to like.
 - **Return**:
     - **201 Created**, when success:
@@ -288,11 +271,10 @@ Manage the friendship between the login user and other users.
         - `like_count`: (integer)
     - **404 Not Found**, when the post id does not correspond to any post the login user can see.
 
-#### [DELETE] `/post/like`
+#### [DELETE] `/post/like/<post_id>`
 - **Description**: Remove a like to a post.
 - **Method**: *DELETE*
 - **Arguments**:
-    - `session`: *[Required]* (string) The session key get from [session](#session).
     - `post_id`: *[Required]* (integer) The id of the post to dislike.
 - **Return**:
     - **204 No Content**, when success.
@@ -305,7 +287,6 @@ A wall is a place full of posts.
 - **Description**: Get posts on the wall of the login user.
 - **Method**: *GET*
 - **Arguments**:
-    - `session`: *[Required]* (string) The session key get from [session](#session).
     - `start_by`: *[Optional]* (integer) Default is 0.
     - `count`: *[Optional]* (integer) Default is 10.
 - **Return**:
