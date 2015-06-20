@@ -55,8 +55,7 @@ Login section provides 2 sub-sections, **login** and **register**. After a succe
         - `birthday`: (string).
         - `email`: (string).
     - **400 Bad Request**, when arguments are missing or in bad format:
-        - `missing`: (array of string) Missing arguments.
-        - `bad`: (array of string) Arguments in bad format.
+        - `bad`: (array of string) Arguments missing or in bad format.
         - `error`: (string) Reason.
     - **409 Conflict**, when the user cannot be registered because some argument is already used by others:
         - `error`: (string) Reason.
