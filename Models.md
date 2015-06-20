@@ -1,12 +1,5 @@
 # Models
-There are four models in the implementation of call-better. The following describe each models.
-
-## Session_model
-Manage every session with each client, as long as the login/logout action for each session.
-
-#### create_session
-#### login_session
-#### list_all_login
+There are three models in the implementation of call-better. The following describe each models.
 
 ## Account_model
 Manage the profile of an user, user registration, and user login.
