@@ -34,7 +34,8 @@ Login section provides 2 sub-sections, **login** and **register**. After a succe
         - `sex`: (integer).
         - `birthday`: (string).
         - `email`: (string).
-    - **404 Not Found**, when login failed.
+    - **404 Not Found**, when login failed:
+        - `error`: (string).
 
 ### login/register
 #### [POST] `/login/register`
@@ -56,9 +57,9 @@ Login section provides 2 sub-sections, **login** and **register**. After a succe
     - **400 Bad Request**, when arguments are missing or in bad format:
         - `missing`: (array of string) Missing arguments.
         - `bad`: (array of string) Arguments in bad format.
-        - `reason`: (string) Reason.
+        - `error`: (string) Reason.
     - **409 Conflict**, when the user cannot be registered because some argument is already used by others:
-        - `reason`: (string) Reason.
+        - `error`: (string) Reason.
 
 ## Account
 Fetch or update user account information in this section.
@@ -90,7 +91,7 @@ Fetch or update user account information in this section.
         - `birthday`: (string).
         - `email`: (string).
     - **403 Forbidden**, when original password is not correct:
-        - `reason`: (string) The reason why forbidden.
+        - `error`: (string) The reason why forbidden.
 
 ## Friend
 Manage the friendship between the login user and other users.
@@ -117,7 +118,8 @@ Manage the friendship between the login user and other users.
         - `name`
         - `sex`
         - `email`
-    - **404 Not Found**, when the id is not valid.
+    - **404 Not Found**, when the id is not valid:
+        - `error`: (string).
 
 #### [PUT] `/friend`
 - **Description**: Accept or refuse a friendship invitation.
@@ -127,7 +129,8 @@ Manage the friendship between the login user and other users.
     - `answer`: *[Required]* (string) `accept` or `refuse`.
 - **Return**:
     - **200 OK**, when success.
-    - **404 Not Found**, when the friendship id does not correspond to any invitation to the login user.
+    - **404 Not Found**, when the friendship id does not correspond to any invitation to the login user:
+        - `error`: (string).
 
 #### [DELETE] `/friend/<user_id>`
 - **Description**: Remove a friendship between another user.
@@ -136,7 +139,8 @@ Manage the friendship between the login user and other users.
     - `user_id`: *[Required]* (integer) The id of the user to break up.
 - **Return**:
     - **204 No Content**, when success.
-    - **404 Not Found**, when the user id does not correspond to any friend of the login user.
+    - **404 Not Found**, when the user id does not correspond to any friend of the login user:
+        - `error`: (string).
 
 ### /friend/current
 #### [GET] `/friend/current`
@@ -174,7 +178,8 @@ Manage the friendship between the login user and other users.
 - **Return**:
     - **200 OK**, when success and found:
         - an array of the users that match the condition (`user_id`, `name`, `sex`, `email`).
-    - **404 Not Found**, when none of users match the condition.
+    - **404 Not Found**, when none of users match the condition:
+        - `error`: (string).
 
 ## Post
 #### [GET] `/post`
@@ -187,7 +192,8 @@ Manage the friendship between the login user and other users.
 - **Return**:
     - **200 OK**, when success:
         - (array) An array of posts (id, creator, creator_id, content, like_count, response_count, time).
-    - **404 Not Found**, when the user id does not correspond to any friend of the login user.
+    - **404 Not Found**, when the user id does not correspond to any friend of the login user:
+        - `error`: (string).
 
 #### [POST] `/post`
 - **Description**: Make a post by the login user.
@@ -202,7 +208,8 @@ Manage the friendship between the login user and other users.
         - `creator_id`: (integer)
         - `content`: (string)
         - `time`: (string)
-    - **404 Not Found**, when any id present in the arguments are not acceptable.
+    - **404 Not Found**, when any id present in the arguments are not acceptable:
+        - `error`: (string).
 
 #### [DELETE] `/post`
 - **Description**: Delete a post.
@@ -211,7 +218,8 @@ Manage the friendship between the login user and other users.
     - `post_id`: *[Required]* (integer) The id of the post.
 - **Return**:
     - **204 No Content**, when success.
-    - **404 Not Found**, when the post id does not correspond to any post of the login user.
+    - **404 Not Found**, when the post id does not correspond to any post of the login user:
+        - `error`: (string).
 
 ### /post/view
 #### [GET] `/post/view`
@@ -229,7 +237,8 @@ Manage the friendship between the login user and other users.
         - `additional_viewers`: (array) Only available on posts of the login user.
         - `responses`: (array) An array of responses to this post (id, creator, creator_id, content, time).
         - `likes`: (array) An array of likes to this post (id, creator, creator_id).
-    - **404 Not Found**, when the post id does not correspond to any post the login user can see.
+    - **404 Not Found**, when the post id does not correspond to any post the login user can see:
+        - `error`: (string).
 
 ### /post/response
 #### [POST] `/post/response`
@@ -246,7 +255,8 @@ Manage the friendship between the login user and other users.
         - `content`: (string)
         - `time`: (string)
         - `post`: (object) (id, creator, creator_id, content, like_count, response_count, time)
-    - **404 Not Found**, when the post id does not correspond to any post the login user can see.
+    - **404 Not Found**, when the post id does not correspond to any post the login user can see:
+        - `error`: (string).
 
 #### [DELETE] `/post/response/<response_id>`
 - **Description**: Remove a response to a post.
@@ -255,7 +265,8 @@ Manage the friendship between the login user and other users.
     - `response_id`: *[Required]* (integer) The id of response.
 - **Return**:
     - **204 No Content**, when success.
-    - **404 Not Found**, when the response id does not correspond to any response made by the login user.
+    - **404 Not Found**, when the response id does not correspond to any response made by the login user:
+        - `error`: (string).
 
 ### /post/like
 #### [POST] `/post/like`
@@ -269,7 +280,8 @@ Manage the friendship between the login user and other users.
         - `creator`: (string)
         - `creator_id`: (integer)
         - `like_count`: (integer)
-    - **404 Not Found**, when the post id does not correspond to any post the login user can see.
+    - **404 Not Found**, when the post id does not correspond to any post the login user can see:
+        - `error`: (string).
 
 #### [DELETE] `/post/like/<post_id>`
 - **Description**: Remove a like to a post.
@@ -278,7 +290,8 @@ Manage the friendship between the login user and other users.
     - `post_id`: *[Required]* (integer) The id of the post to dislike.
 - **Return**:
     - **204 No Content**, when success.
-    - **404 Not Found**, when the post id does not correspond to any post the login user can see.
+    - **404 Not Found**, when the post id does not correspond to any post the login user can see:
+        - `error`: (string).
 
 ## Wall
 A wall is a place full of posts.
