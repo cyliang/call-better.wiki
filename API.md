@@ -106,10 +106,10 @@ Manage the friendship between the login user and other users.
         - `invited`: an array of the users who are requesting a friendship with the login user (`friendship_id`, `user_id`, `name`, `sex`, `email`).
 
 #### [POST] `/friend`
-- **Description**: Make a friendship invitation to an user by its email.
+- **Description**: Make a friendship invitation to an user by its id, or accept an invitation.
 - **Method**: *POST*
 - **Arguments**:
-    - `user_id`: *[Required]* (integer) The id of the user to invite.
+    - `user_id`: *[Required]* (integer) The id of the user to invite or accept.
 - **Return**:
     - **201 Created**, when success.
         - `friendship_id`
@@ -119,22 +119,11 @@ Manage the friendship between the login user and other users.
         - `email`
     - **404 Not Found**, when the id is not valid:
         - `error`: (string).
-    - **409 Conflict**, when that user is already invited or inviting the login user:
-        - `error`: (string).
-
-#### [PUT] `/friend`
-- **Description**: Accept or refuse a friendship invitation.
-- **Method**: *PUT*
-- **Arguments**:
-    - `friendship_id`: *[Required]* (integer) The id of the friendship to accept or refuse.
-    - `answer`: *[Required]* (string) `accept` or `refuse`.
-- **Return**:
-    - **200 OK**, when success.
-    - **404 Not Found**, when the friendship id does not correspond to any invitation to the login user:
+    - **409 Conflict**, when that user is already invited by the login user:
         - `error`: (string).
 
 #### [DELETE] `/friend/<user_id>`
-- **Description**: Remove a friendship between another user.
+- **Description**: Remove a friendship between another user, or reject an invitation.
 - **Method**: *DELETE*
 - **Arguments**:
     - `user_id`: *[Required]* (integer) The id of the user to break up.
