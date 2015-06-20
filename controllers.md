@@ -1,7 +1,7 @@
 # Controllers
 
 ## Session
-#### index_get
+#### index_post
 
 ## Login
 #### login_post
