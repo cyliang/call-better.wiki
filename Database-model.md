@@ -8,7 +8,7 @@ The project can be found at <https://editor.ponyorm.com/user/cyliang/CallBetter>
 
 ## The ER-Model
 
-![](http://i.imgur.com/S5nm3C4.png?1)
+![](http://i.imgur.com/VerzQTw.png?1)
 
 ## The SQL (MySQL)
 
@@ -115,13 +115,11 @@ CREATE TABLE `session` (
   `id` INTEGER PRIMARY KEY AUTO_INCREMENT,
   `key` VARCHAR(255) UNIQUE NOT NULL,
   `create_time` DATETIME NOT NULL,
-  `expire_time` DATETIME,
   `device_info` VARCHAR(255) NOT NULL,
-  `data` LONGTEXT NOT NULL,
-  `login_as` INTEGER
+  `user_id` INTEGER
 );
 
-CREATE INDEX `idx_session__login_as` ON `session` (`login_as`);
+CREATE INDEX `idx_session__user_id` ON `session` (`user_id`);
 
-ALTER TABLE `session` ADD CONSTRAINT `fk_session__login_as` FOREIGN KEY (`login_as`) REFERENCES `user` (`id`)
+ALTER TABLE `session` ADD CONSTRAINT `fk_session__user_id` FOREIGN KEY (`user_id`) REFERENCES `user` (`id`)
 ```
