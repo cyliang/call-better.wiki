@@ -119,6 +119,8 @@ Manage the friendship between the login user and other users.
         - `email`
     - **404 Not Found**, when the id is not valid:
         - `error`: (string).
+    - **409 Conflict**, when that user is already invited or inviting the login user:
+        - `error`: (string).
 
 #### [PUT] `/friend`
 - **Description**: Accept or refuse a friendship invitation.
