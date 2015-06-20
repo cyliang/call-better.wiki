@@ -1,7 +1,7 @@
 # Usage and API
 The APIs of call-better are established on **RESTful API**. The APIs are divided into the following sections and possibly some sub-sections. Make API calls by making **RESTful methods** to the URL `http://<call-better-url>/<section>[/<sub-section>]`.
 
-For all the following APIs, except for [Session](#session), the HTTP request must contains a header `X-API-SESSION: the_session_key`. For each API call, passing incorrect argument may cause a `400 Bad Request` status code, and some reasons such as no valid session key may cause a `403 Forbidden` status code.
+For all the following APIs, except for [Session](#session), the HTTP request must contains a header `X-API-SESSION: the_session_key`. For each API call, passing incorrect argument may cause a `400 Bad Request` status code, and some reasons such as no valid session key and session key not login may cause a `403 Forbidden` status code.
 
 For each **GET** request, pass arguments through *URL query string*. For each **DELETE** request, pass arguments by simply appending it on the URL.
 
