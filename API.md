@@ -113,6 +113,7 @@ Manage the friendship between the login user and other users.
 - **Return**:
     - **201 Created**, when success.
         - `friendship_id`
+        - `accepted`
         - `user_id`
         - `name`
         - `sex`
