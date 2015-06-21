@@ -30,7 +30,7 @@ Manage the wall and all about post, including response and like.
 #### get_user_posts
 #### create_post
 #### delete_post
-#### view_post
+#### get_detail
 #### make_response
 #### delete_response
 #### like_post
