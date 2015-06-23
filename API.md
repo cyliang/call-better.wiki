@@ -182,7 +182,7 @@ Manage the friendship between the login user and other users.
     - `count`: *[Optional]* (integer) Default is 10.
 - **Return**:
     - **200 OK**, when success:
-        - (array) An array of posts (id, creator, creator_id, content, like_count, response_count, time).
+        - (array) An array of posts (id, creator, creator_id, content, like_count, response_count, is_like, time).
     - **404 Not Found**, when the user id does not correspond to any friend of the login user:
         - `error`: (string).
 
@@ -226,6 +226,7 @@ Manage the friendship between the login user and other users.
         - `content`: (string)
         - `time`: (string)
         - `additional_viewers`: (array) Only available on posts of the login user.
+        - `is_like`: (integer) 0 or 1
         - `responses`: (array) An array of responses to this post (id, creator, creator_id, content, time).
         - `likes`: (array) An array of likes to this post (id, creator, creator_id).
     - **404 Not Found**, when the post id does not correspond to any post the login user can see:
@@ -245,7 +246,7 @@ Manage the friendship between the login user and other users.
         - `creator_id`: (integer)
         - `content`: (string)
         - `time`: (string)
-        - `post`: (object) (id, creator, creator_id, content, like_count, response_count, time)
+        - `post`: (object) (id, creator, creator_id, content, like_count, response_count, is_like, time)
     - **404 Not Found**, when the post id does not correspond to any post the login user can see:
         - `error`: (string).
 
@@ -271,6 +272,7 @@ Manage the friendship between the login user and other users.
         - `creator`: (string)
         - `creator_id`: (integer)
         - `like_count`: (integer)
+        - `is_like`: (integer) 0 or 1
     - **404 Not Found**, when the post id does not correspond to any post the login user can see:
         - `error`: (string).
 
@@ -295,4 +297,4 @@ A wall is a place full of posts.
     - `count`: *[Optional]* (integer) Default is 10.
 - **Return**:
     - **200 OK**, when success:
-        - (array) An array of posts (id, creator, creator_id, content, like_count, response_count, time).
+        - (array) An array of posts (id, creator, creator_id, content, like_count, response_count, is_like, time).
