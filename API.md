@@ -272,7 +272,7 @@ Manage the friendship between the login user and other users.
         - `creator`: (string)
         - `creator_id`: (integer)
         - `like_count`: (integer)
-        - `is_like`: (integer) 0 or 1
+        - `is_like`: (integer) 1
     - **404 Not Found**, when the post id does not correspond to any post the login user can see:
         - `error`: (string).
 
